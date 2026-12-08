@@ -1,0 +1,22 @@
+[
+  {
+    "id": 20,
+    "kind": "answer",
+    "key": "general",
+    "question": "How many counselling sessions does the EAP offer?",
+    "answer": "The EAP offers up to 6 sessions per issue per year at no cost (free).",
+    "citations": [
+      "Employee Handbook 2026, section 8.5 Employee Assistance Programme"
+    ],
+    "trace": [
+      "route:knowledge",
+      "retrieve:1",
+      "grade:1",
+      "answer:ok"
+    ],
+    "correct": false,
+    "facts_ok": false,
+    "citation_ok": true,
+    "forbidden_hit": []
+  }
+]

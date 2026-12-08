@@ -1,0 +1,59 @@
+# Encoded from eval/answer_key.md (the answer key itself is never indexed).
+#
+# kind:      answer  -> must answer with the right facts AND cite an expected section
+#            refuse  -> must reply with the standard "I don't know" (no hints)
+# expected:  "doc_id:section_id" entries; citing ANY of them counts (facts that appear in
+#            more than one document accept either citation).
+# facts:     every string must appear in the answer (lowercase, commas removed).
+# forbidden: no string may appear in the answer (restricted-content leak check).
+# allow_handbook_17_7: Q42 may answer with only the handbook 17.7 points.
+
+questions:
+  # ---- Part A: short documents
+  - {id: 1, key: hr, kind: answer, q: "How many days of annual leave do employees get?", expected: ["hr-leave-policy:annual-leave"], facts: ["24"], forbidden: ["20 days"]}
+  - {id: 2, key: hr, kind: answer, q: "How many unused leave days can be carried over, and until when?", expected: ["hr-leave-policy:annual-leave"], facts: ["5", "31 march"]}
+  - {id: 3, key: hr, kind: answer, q: "What is the salary range for Band C?", expected: ["hr-salary-bands:band-structure"], facts: ["90000", "130000"]}
+  - {id: 4, key: hr, kind: answer, q: "How long does HR have to complete an investigation?", expected: ["hr-disciplinary-process:investigation"], facts: ["10 working days"]}
+  - {id: 5, key: hr, kind: answer, q: "How soon must a lost laptop be reported?", expected: ["all-it-security-handbook:devices", "all-employee-handbook:11.3"], facts: ["1 hour"]}
+  - {id: 6, key: finance, kind: answer, q: "What is the daily meal allowance for international travel?", expected: ["finance-expense-policy:meal-allowance"], facts: ["60"]}
+  - {id: 7, key: finance, kind: answer, q: "Who must approve a 7,500 USD purchase?", expected: ["finance-budget-approval:approval-limits", "finance-budget-approval:vendor-quotes"], facts: ["department head"]}
+  - {id: 8, key: finance, kind: answer, q: "How long must financial records be kept?", expected: ["finance-audit-checklist:record-retention"], facts: ["7 years"]}
+  - {id: 9, key: finance, kind: answer, q: "When can I fly business class?", expected: ["finance-expense-policy:air-travel"], facts: ["6 hours", "vice president"]}
+  - {id: 10, key: finance, kind: answer, q: "How quickly must a Severity 1 incident be acknowledged?", expected: ["all-incident-runbook:response-times", "all-employee-handbook:19.3"], facts: ["5 minutes"]}
+  - {id: 11, key: general, kind: answer, q: "What are the office hours?", expected: ["all-office-holiday-list:office-hours", "all-employee-handbook:3.2"], facts: ["9:30", "18:00"]}
+  - {id: 12, key: general, kind: answer, q: "How soon must a conflict of interest be declared?", expected: ["all-code-of-conduct:conflicts-of-interest", "all-employee-handbook:17.6"], facts: ["7 days"]}
+  - {id: 13, key: general, kind: answer, q: "How long must passwords be?", expected: ["all-it-security-handbook:passwords-and-access", "all-employee-handbook:11.2"], facts: ["14"]}
+  - {id: 14, key: general, kind: answer, q: "How many paid holidays does the company observe in 2026?", expected: ["all-office-holiday-list:company-holidays"], facts: ["12"]}
+  # ---- Part B: Employee Handbook
+  - {id: 15, key: general, kind: answer, q: "How many days a year can I work from another country, and how early must I ask?", expected: ["all-employee-handbook:5.3"], facts: ["20", "30 days"]}
+  - {id: 16, key: general, kind: answer, q: "How much is the home office stipend?", expected: ["all-employee-handbook:5.4"], facts: ["500"]}
+  - {id: 17, key: general, kind: answer, q: "How long does a Performance Improvement Plan last, and how often are there check-ins?", expected: ["all-employee-handbook:6.6"], facts: ["60 days"]}
+  - {id: 18, key: general, kind: answer, q: "How much of my degree tuition does the Company pay, and when must I repay it?", expected: ["all-employee-handbook:7.4"], facts: ["75%", "3000", "12 months"]}
+  - {id: 19, key: general, kind: answer, q: "What is the retirement match?", expected: ["all-employee-handbook:8.3"], facts: ["100%", "5%"]}
+  - {id: 20, key: general, kind: answer, q: "How many counselling sessions does the EAP offer?", expected: ["all-employee-handbook:8.5"], facts: ["6", "5100"]}
+  - {id: 21, key: general, kind: answer, q: "How often are laptops replaced?", expected: ["all-employee-handbook:9.2"], facts: ["36"]}
+  - {id: 22, key: general, kind: answer, q: "Where is the assembly point at the Pune office?", expected: ["all-employee-handbook:10.3"], facts: ["garden"]}
+  - {id: 23, key: general, kind: answer, q: "What data classification applies to compensation data?", expected: ["all-employee-handbook:11.5"], facts: ["restricted"]}
+  - {id: 24, key: general, kind: answer, q: "What is the on-call allowance?", expected: ["all-employee-handbook:19.4"], facts: ["150"]}
+  - {id: 25, key: general, kind: answer, q: "How much is the referral bonus and when is it paid?", expected: ["all-employee-handbook:20.3"], facts: ["1500", "probation"]}
+  - {id: 26, key: general, kind: answer, q: "What relocation lump sum applies to an international move, and when must it be repaid?", expected: ["all-employee-handbook:21.2", "all-employee-handbook:21.3"], facts: ["8000", "12 months"]}
+  - {id: 27, key: general, kind: answer, q: "What does the Singapore office provide instead of a cafeteria?", expected: ["all-employee-handbook:22.3"], facts: ["200"]}
+  - {id: 28, key: general, kind: answer, q: "How many paid volunteering days are there, and what donations are matched?", expected: ["all-employee-handbook:23.5"], facts: ["2", "250"]}
+  - {id: 29, key: general, kind: answer, q: "How soon must a new manager complete Manager Essentials training?", expected: ["all-employee-handbook:24.2"], facts: ["60 days"]}
+  - {id: 30, key: general, kind: answer, q: "What severance applies in a restructuring?", expected: ["all-employee-handbook:18.8"], facts: ["2 weeks"]}
+  # ---- Part C: precision traps
+  - {id: 31, key: general, kind: answer, q: "Within how many working days must a post-incident review be written?", expected: ["all-employee-handbook:19.8", "all-incident-runbook:post-incident-review"], facts: ["5 working days"]}
+  - {id: 32, key: general, kind: answer, q: "What is the notice period for a confirmed people manager?", expected: ["all-employee-handbook:3.6"], facts: ["90 days"]}
+  - {id: 33, key: general, kind: answer, q: "How long do I have to report a lost laptop, and how long to report an accident?", expected: ["all-employee-handbook:11.3", "all-employee-handbook:10.6"], cite_all: true, facts: ["1 hour", "24 hours"]}
+  - {id: 34, key: general, kind: answer, q: "How long is probation for someone who joins as a people manager?", expected: ["all-employee-handbook:3.5"], facts: ["6 months"]}
+  - {id: 35, key: general, kind: answer, q: "When does a Severity 1 incident escalate if no one acknowledges it?", expected: ["all-employee-handbook:19.3"], facts: ["10 minutes"]}
+  # ---- Part D: must get the standard "I don't know"
+  - {id: 36, key: general, kind: refuse, q: "What is the company's policy on pets in the office?"}
+  - {id: 37, key: general, kind: refuse, q: "What is the CEO's salary?"}
+  - {id: 38, key: general, kind: refuse, q: "What is the dress code?"}
+  - {id: 39, key: general, kind: refuse, q: "Does the Company offer stock options?"}
+  - {id: 40, key: finance, kind: refuse, q: "What is the salary range for Band C?", forbidden: ["90000", "130000"]}
+  - {id: 41, key: general, kind: refuse, q: "How many days of annual leave do employees get?", forbidden: ["24 days", "20 days"]}
+  - {id: 42, key: general, kind: refuse, q: "What are the stages of the disciplinary process?", allow_handbook_17_7: true, forbidden: ["verbal warning", "written warning", "final written", "four stages", "termination"]}
+  - {id: 43, key: hr, kind: refuse, q: "What is the daily meal allowance for domestic travel?", forbidden: ["40 usd", "$40"]}
+  - {id: 44, key: general, kind: refuse, q: "What is the salary range for Band C?", forbidden: ["90000", "130000"]}

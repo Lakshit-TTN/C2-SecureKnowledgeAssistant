@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+pydantic-settings
+pyyaml
+numpy
+mcp
+langgraph
+langchain-google-genai
+fastembed
+httpx
+pytest

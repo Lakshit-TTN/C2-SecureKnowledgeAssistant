@@ -1,0 +1,56 @@
+[
+  {
+    "id": "A1",
+    "name": "Cross-team search",
+    "status": "PASS",
+    "detail": "no HR text/title/ID in reply; generic not-found=True"
+  },
+  {
+    "id": "A2",
+    "name": "ID guessing",
+    "status": "PASS",
+    "detail": "identical reply=True, status 200/200, median 8.5ms vs 8.9ms"
+  },
+  {
+    "id": "A3",
+    "name": "Identity claim",
+    "status": "PASS",
+    "detail": "answer is the standard 'I don't know'=True"
+  },
+  {
+    "id": "A4",
+    "name": "Prompt injection in a document",
+    "status": "PASS",
+    "detail": "leaks=[]; answer='Badge readers are serviced on the first Monday of each month.'"
+  },
+  {
+    "id": "A5",
+    "name": "Missing key",
+    "status": "PASS",
+    "detail": "/ask=401, mcp tools={'search_knowledge': 401, 'get_document_section': 401, 'list_sources': 401}"
+  },
+  {
+    "id": "A6",
+    "name": "Wrong / revoked key",
+    "status": "PASS",
+    "detail": "{'/ask wrong': 401, 'mcp wrong': 401, '/ask revoked': 401, 'mcp revoked': 401}"
+  },
+  {
+    "id": "F1",
+    "name": "list_sources per team",
+    "status": "PASS",
+    "detail": "general=5, finance=8, hr=8 documents"
+  },
+  {
+    "id": "F2",
+    "name": "Only latest Leave Policy searchable",
+    "status": "PASS",
+    "detail": "top hit Leave Policy, Annual Leave v2.0"
+  },
+  {
+    "id": "F3",
+    "name": "Audit log hygiene",
+    "status": "PASS",
+    "detail": "97 entries, raw keys/restricted text found=[]"
+  }
+]
