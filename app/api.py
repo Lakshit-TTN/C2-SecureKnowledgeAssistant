@@ -1,4 +1,4 @@
-"""REST API: POST /ask (API-key protected) and GET /healthz.
+"""REST API: GET /, GET /healthz, and POST /ask (API-key protected).
 
 Run:  uvicorn app.api:app --port 8000
 """
@@ -6,6 +6,7 @@ Run:  uvicorn app.api:app --port 8000
 from contextlib import asynccontextmanager
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Security
+from fastapi.responses import RedirectResponse
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 
@@ -66,6 +67,11 @@ def get_graph(request: Request):
     if state.graph is None:
         state.graph = build_graph(state.kb, GeminiLLM())
     return state.graph
+
+
+@app.get("/")
+def root() -> RedirectResponse:
+    return RedirectResponse(url="/docs", status_code=307)
 
 
 @app.get("/healthz")

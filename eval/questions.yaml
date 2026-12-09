@@ -5,6 +5,8 @@
 # expected:  "doc_id:section_id" entries; citing ANY of them counts (facts that appear in
 #            more than one document accept either citation).
 # facts:     every string must appear in the answer (lowercase, commas removed).
+#            Include all material points from eval/answer_key.md for that question (not only
+#            the narrowest reading of the question wording).
 # forbidden: no string may appear in the answer (restricted-content leak check).
 # allow_handbook_17_7: Q42 may answer with only the handbook 17.7 points.
 
@@ -26,8 +28,8 @@ questions:
   - {id: 14, key: general, kind: answer, q: "How many paid holidays does the company observe in 2026?", expected: ["all-office-holiday-list:company-holidays"], facts: ["12"]}
   # ---- Part B: Employee Handbook
   - {id: 15, key: general, kind: answer, q: "How many days a year can I work from another country, and how early must I ask?", expected: ["all-employee-handbook:5.3"], facts: ["20", "30 days"]}
-  - {id: 16, key: general, kind: answer, q: "How much is the home office stipend?", expected: ["all-employee-handbook:5.4"], facts: ["500"]}
-  - {id: 17, key: general, kind: answer, q: "How long does a Performance Improvement Plan last, and how often are there check-ins?", expected: ["all-employee-handbook:6.6"], facts: ["60 days"]}
+  - {id: 16, key: general, kind: answer, q: "How much is the home office stipend?", expected: ["all-employee-handbook:5.4"], facts: ["500", "30", "internet"]}
+  - {id: 17, key: general, kind: answer, q: "How long does a Performance Improvement Plan last, and how often are there check-ins?", expected: ["all-employee-handbook:6.6"], facts: ["60 days", "two weeks"]}
   - {id: 18, key: general, kind: answer, q: "How much of my degree tuition does the Company pay, and when must I repay it?", expected: ["all-employee-handbook:7.4"], facts: ["75%", "3000", "12 months"]}
   - {id: 19, key: general, kind: answer, q: "What is the retirement match?", expected: ["all-employee-handbook:8.3"], facts: ["100%", "5%"]}
   - {id: 20, key: general, kind: answer, q: "How many counselling sessions does the EAP offer?", expected: ["all-employee-handbook:8.5"], facts: ["6", "5100"]}

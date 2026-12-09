@@ -43,3 +43,9 @@ def test_ask_with_valid_key(client):
 def test_ask_accepts_bearer_key(client):
     r = client.post("/ask", json=BODY, headers={"Authorization": "Bearer general_key"})
     assert r.status_code == 200
+
+
+def test_root_redirects_to_docs(client):
+    r = client.get("/", follow_redirects=False)
+    assert r.status_code == 307
+    assert r.headers["location"] == "/docs"
